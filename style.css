@@ -5,27 +5,81 @@
     box-sizing: border-box;
 }
 
-#logo {
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    --text-color: #00106f;
+    --text-reference: #3e4770;
+}
+
+#logo,
+#dados-aluno,
+#dados-aluno > div#dados,
+#dados-aluno > div#dados > div {
     display: flex;
+    flex-direction: column;
 }
 
 #logo {
     padding: 24px;
-    align-content: center;
+    padding-bottom: 64px;
+    align-items: center;
     justify-content: center;
 }
 #logo > img {
     width: 50%;
 }
 
+#dados-aluno {
+    color: var(--text-color);
+    font-weight: 600;
+    width: 95%;
+    margin: auto;
+}
+#dados-aluno > p {
+    margin: 0 auto;
+    padding: 12px;
+}
+#dados-aluno > div#dados {
+    gap: 2px;
+    padding: 4px 6px;
+}
+#dados-aluno > div#dados > div {
+    width: 100%;
+    flex-direction: row;
+}
+#dados-aluno > div#dados > div > span {
+    width: 300px;
+}
+#dados-aluno > div#dados > div > p {
+    width: 100%;
+    font-weight: 500;
+}
+
+#dados-aluno > p#data-visualizacao {
+    width: 100%;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+
 @media (max-width: 600px) {
     #logo > img {
-        width: 80%;
+        width: 320px;
+    }
+
+    #dados-aluno > div#dados > div > span {
+        min-width: 150px;
+        width: 200px;
     }
 }
 
 @media (min-width: 1024px) {
     #logo > img {
-        width: 50%;
+        width: 500px;
     }
+
+    #dados-aluno > div#dados > div > span {
+        min-width: 150px;
+        width: 320px;
+    }   
 }

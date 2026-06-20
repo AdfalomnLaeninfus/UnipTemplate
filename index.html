@@ -12,7 +12,76 @@
         <img src="./asset/logo-unip.svg" />
     </div>
     <div id="dados-aluno">
+        <p>Dados do aluno</p>
+        <div style="background-color: var(--text-reference); width: 100%; height: 2px"></div>
         
+        <div id="dados">
+            <div>
+                <span>
+                    <p>Matrícula:</p>
+                </span>
+                <p>2158677</p>
+            </div>
+            <div>
+                <span>
+                    <p>Nome:</p>
+                </span>
+                <p>Adriano Reis Pereira Celestino</p>
+            </div>
+            <div>
+                <span>
+                    <p>rg:</p>
+                </span>
+                <p>048.091.852-06</p>
+            </div>
+            <div>
+                <span>
+                    <p>Nascimento:</p>
+                </span>
+                <p>28/01/2003</p>
+            </div>
+            <div>
+                <span>
+                    <p>Unidade:</p>
+                </span>
+                <p>9767 - Brasília - Distrito Federal</p>
+            </div>
+            <div>
+                <span>
+                    <p>Carteirinha:</p>
+                </span>
+                <p>Ativa</p>
+            </div>
+            <div>
+                <span>
+                    <p>Validade:</p>
+                </span>
+                <p>24/09/2028</p>
+            </div>
+        </div>
+
+        <div style="background-color: var(--text-reference); width: 100%; height: 2px"></div>
+
+        <p id="data-visualizacao"></p>
     </div>
+    
+    <script>
+        const currentDateText = document.getElementById("data-visualizacao");
+        const currentDate = new Date();
+        const currentDateString = currentDate.toISOString();
+        
+
+        const a = currentDateString.split("T")[0];
+        const b = a.split("-");
+        const date = `${b[2]}/${b[1]}/${b[0]}`
+
+
+        currentDateText.textContent = `Data: ${
+            currentDate.getDay() + "/" +
+            currentDate.getMonth() + "/" +
+            currentDate.getFullYear() 
+        }`;
+        currentDateText.textContent = `Data: ${date}`;
+    </script>
 </body>
 </html>
